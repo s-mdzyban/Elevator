@@ -20,29 +20,78 @@ it must not use common variables like a variable that tracks what floor the elev
 //STATES//
 boolean onFloor1 = true;   //no idea how to use this one without breaking the rules.
 boolean motion = false;
-boolean activeRequet = false;
+boolean activeRequest = false;
 boolean doorOpen = false;
+
+boolean CAR_FLOOR1 = false;
+boolean CAR_FLOOR2 = false;
+boolean CAR_FLOOR3 = false;
+
+boolean MOVE_DOWN_FAST = true;
+boolean MOVE_UP_FAST = true;
 
     //Hallway Call Buttons
     void floor1_up() {
 
-
-
+        if (CAR_FLOOR3) {
+            System.out.println("INPUT: CAR_FLOOR3");
+            System.out.println("OUTPUT: MOVE_UP_FAST");
+        }
+        if (CAR_FLOOR2) {
+            System.out.println("INPUT: CAR_FLOOR2");
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        }
 
     }
 
     //Floor Sensors
-    void floor2_up() {}
+    void floor2_up() {
 
-    void floor2_down() {}
+        if (CAR_FLOOR3) {
+            System.out.println("INPUT: CAR_FLOOR3");
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        }
 
-    void floor3_down() {}
+
+    }
+
+    void floor2_down() {
+
+        if (CAR_FLOOR1) {
+            System.out.println("INPUT: CAR_FLOOR1");
+            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+        }
+
+    }
+
+    void floor3_down() {
+
+        if (CAR_FLOOR1) {
+            System.out.println("INPUT: CAR_FLOOR1");
+            System.out.println("OUTPUT: MOVE_DOWN_FAST");
+        }
+        if (CAR_FLOOR2) {
+            System.out.println("INPUT: CAR_FLOOR2");
+            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+        }
+
+
+
+    }
 
 
 
     //Elevator Car Buttons
     void car_floor1() {
 
+        if (CAR_FLOOR3) {
+            System.out.println("INPUT: CAR_FLOOR3");
+            System.out.println("OUTPUT: MOVE_UP_FAST");
+        }
+        if (CAR_FLOOR2) {
+            System.out.println("INPUT: CAR_FLOOR2");
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        }
 
         //output CLOSE_DOOR
         System.out.println("CLOSE_DOOR\n");
@@ -50,14 +99,28 @@ boolean doorOpen = false;
 
     void car_floor2() {
 
-
+        if (CAR_FLOOR3) {
+            System.out.println("INPUT: CAR_FLOOR3");
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        }
+        if (CAR_FLOOR1) {
+            System.out.println("INPUT: CAR_FLOOR1");
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        }
         //output CLOSE_DOOR
         System.out.println("CLOSE_DOOR\n");
     }
 
     void car_floor3() {
 
-
+        if (CAR_FLOOR2) {
+            System.out.println("INPUT: CAR_FLOOR2");
+            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+        }
+        if (CAR_FLOOR1) {
+            System.out.println("INPUT: CAR_FLOOR1");
+            System.out.println("OUTPUT: MOVE_DOWN_FAST");
+        }
         //output CLOSE_DOOR
         System.out.println("CLOSE_DOOR\n");
 
@@ -66,9 +129,26 @@ boolean doorOpen = false;
 
     //Midpoint Sensors
 
-    void BETWEEN_1_2() {}
+    void BETWEEN_1_2() {
 
-    void BETWEEN_2_3() {}
+        if (MOVE_DOWN_FAST) {
+            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+            MOVE_DOWN_FAST = false;
+        }
+
+
+    }
+
+    void BETWEEN_2_3() {
+
+        if (MOVE_UP_FAST) {
+            System.out.println("OUTPUT: MOVE_UP_SLOW");
+            MOVE_UP_FAST = false;
+        }
+
+
+
+    }
 
 
 
