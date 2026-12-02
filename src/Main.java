@@ -1,3 +1,5 @@
+import java.io.*;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -183,14 +185,38 @@ boolean MOVE_UP_FAST = true;
 
 
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        String outputCommands[] = {"INPUT: CAR_FLOOR2", "OUTPUT: MOVE_DOWN_SLOW","OUTPUT: CLOSE_DOOR\n" };
+
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Output.txt"))) {
+            writer.write("Testing testing test...\n");
+            writer.write("Testing testing too...\n");
+
+            for (String item: outputCommands){
+
+                writer.write("\n" + item);
+
+            }
+
+            writer.close();
+
+        }catch (IOException e) {
+            e.printStackTrace();
         }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader("InputSample01.txt"))) {
+
+            String line;
+            while((line=reader.readLine()) != null) {
+                System.out.println(line);
+            }
+            reader.close();
+
+        }catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
     }
 }
