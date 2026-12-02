@@ -33,6 +33,9 @@ boolean MOVE_UP_FAST = true;
     //Hallway Call Buttons
     void floor1_up() {
 
+        //The journey begins...open the door.
+        System.out.println("OUTPUT: OPEN_DOOR\n");
+
         if (CAR_FLOOR3) {
             System.out.println("INPUT: CAR_FLOOR3");
             System.out.println("OUTPUT: MOVE_UP_FAST");
@@ -42,29 +45,47 @@ boolean MOVE_UP_FAST = true;
             System.out.println("OUTPUT: MOVE_UP_SLOW");
         }
 
+        //output CLOSE_DOOR
+        System.out.println("CLOSE_DOOR\n");
+
     }
 
     //Floor Sensors
     void floor2_up() {
+
+        //The journey begins...open the door.
+        System.out.println("OUTPUT: OPEN_DOOR\n");
 
         if (CAR_FLOOR3) {
             System.out.println("INPUT: CAR_FLOOR3");
             System.out.println("OUTPUT: MOVE_UP_SLOW");
         }
 
+        //output CLOSE_DOOR
+        System.out.println("CLOSE_DOOR\n");
+
 
     }
 
     void floor2_down() {
+
+        //The journey begins...open the door.
+        System.out.println("OUTPUT: OPEN_DOOR\n");
 
         if (CAR_FLOOR1) {
             System.out.println("INPUT: CAR_FLOOR1");
             System.out.println("OUTPUT: MOVE_DOWN_SLOW");
         }
 
+        //output CLOSE_DOOR
+        System.out.println("CLOSE_DOOR\n");
+
     }
 
     void floor3_down() {
+
+        //The journey begins...open the door.
+        System.out.println("OUTPUT: OPEN_DOOR\n");
 
         if (CAR_FLOOR1) {
             System.out.println("INPUT: CAR_FLOOR1");
@@ -74,6 +95,9 @@ boolean MOVE_UP_FAST = true;
             System.out.println("INPUT: CAR_FLOOR2");
             System.out.println("OUTPUT: MOVE_DOWN_SLOW");
         }
+
+        //output CLOSE_DOOR
+        System.out.println("CLOSE_DOOR\n");
 
 
 
@@ -122,7 +146,7 @@ boolean MOVE_UP_FAST = true;
             System.out.println("OUTPUT: MOVE_DOWN_FAST");
         }
         //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
+        System.out.println("OUTPUT: CLOSE_DOOR\n");
 
     }
 
@@ -132,21 +156,20 @@ boolean MOVE_UP_FAST = true;
     void BETWEEN_1_2() {
 
         if (MOVE_DOWN_FAST) {
+            System.out.println("INPUT: BETWEEN_1_2");
             System.out.println("OUTPUT: MOVE_DOWN_SLOW");
             MOVE_DOWN_FAST = false;
         }
-
 
     }
 
     void BETWEEN_2_3() {
 
         if (MOVE_UP_FAST) {
+            System.out.println("INPUT: BETWEEN_2_3");
             System.out.println("OUTPUT: MOVE_UP_SLOW");
             MOVE_UP_FAST = false;
         }
-
-
 
     }
 
