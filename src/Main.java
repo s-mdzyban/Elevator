@@ -124,17 +124,77 @@ public class Main {
                 System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
                 break;
             default:
-                // code block
+                // Nothing to see here...
         }
 
+    }
 
 
 
 
+    //Elevator Car Buttons  (INSIDE)
+    static void inCar(String lineRead){
 
+        String switchTest = lineRead;
 
+        switch(switchTest) {
+            case "CAR_FLOOR1":
+                // from 2 to 1    or 3 to 1
+                if (onFloor2){
+                    System.out.println("&&& INPUT: CAR_FLOOR1");
+                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+                    onFloor2 = false;   //temp - put on sensor
+                }
+                else {
+                    System.out.println("&&& INPUT: CAR_FLOOR1");
+                    System.out.println("&&& OUTPUT: MOVE_DOWN_FAST");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+
+                }
+                break;
+            case "CAR_FLOOR2":
+                // from 1 to 2
+                if (onFloor1){
+                    System.out.println("&&& INPUT: CAR_FLOOR2");
+                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {  //3 to 2
+                    System.out.println("&&& INPUT: CAR_FLOOR2");
+                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+                    onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
+                }
+                break;
+            case "CAR_FLOOR3":
+                // from 1 to 3    or 2 to 3
+                if (onFloor1){
+                    System.out.println("&&& INPUT: CAR_FLOOR3");
+                    System.out.println("&&& OUTPUT: MOVE_UP_FAST");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {  // 2 to 3
+                    System.out.println("&&& INPUT: CAR_FLOOR3");
+                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
+                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+                    onFloor2 = false;  //Correct - but should be at floor sensor (temporary)
+                }
+                break;
+            default:
+                // Nothing to see here...
+        }
 
     }
+
+
+
+
+
+
+
 
 
     void floor1_up(String x) {
@@ -208,6 +268,10 @@ public class Main {
 
     }
 
+
+    ////CAR_FLOOR1
+     //       CAR_FLOOR2
+   // CAR_FLOOR3
 
     //Elevator Car Buttons
     static void car_floor1(String line) {
@@ -308,7 +372,7 @@ public class Main {
 
             String line;
             while ((line = reader.readLine()) != null) {
-                //inCar(line);
+                inCar(line);
                 inHallway(line);
                 //car_floor1(line);
 
