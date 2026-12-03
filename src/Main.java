@@ -5,35 +5,139 @@ import java.io.*;
 public class Main {
 
 
-/*
-Each test case begins with the elevator in the following state:
+    /*
+    Each test case begins with the elevator in the following state:
 
-Current Floor: 1
-Door: Open
-Motion: Stopped
-Active Request: None
+    Current Floor: 1
+    Door: Open
+    Motion: Stopped
+    Active Request: None
 
-************************************************************
-While your code will use variable(s) to keep track of what state it is in,
-it must not use common variables like a variable that tracks what floor the elevator is currently on.
-************************************************************
+    ************************************************************
+    While your code will use variable(s) to keep track of what state it is in,
+    it must not use common variables like a variable that tracks what floor the elevator is currently on.
+    ************************************************************
 
-*/
+    */
 //STATES//
-boolean onFloor1 = true;   //no idea how to use this one without breaking the rules.
-boolean motion = false;
-boolean activeRequest = false;
-boolean doorOpen = false;
+    static boolean onFloor1 = true;   //no idea how to use this one without breaking the rules.
+    static boolean onFloor2 = false;
+    boolean motion = false;
+    boolean activeRequest = false;
+    boolean doorOpen = false;
 
-boolean CAR_FLOOR1 = false;
-boolean CAR_FLOOR2 = false;
-boolean CAR_FLOOR3 = false;
+    boolean CAR_FLOOR1 = false;
+    boolean CAR_FLOOR2 = false;
+    boolean CAR_FLOOR3 = false;
 
-boolean MOVE_DOWN_FAST = true;
-boolean MOVE_UP_FAST = true;
+    boolean MOVE_DOWN_FAST = true;
+    boolean MOVE_UP_FAST = true;
 
     //Hallway Call Buttons
-    void floor1_up() {
+    static void inHallway(String lineRead){
+
+        String switchTest = lineRead;
+
+        switch(switchTest) {
+            case "FLOOR1_UP":
+                // going to floor 2
+                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                System.out.println("!!! INPUT: CAR_FLOOR2");
+                System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                onFloor1 = false;
+                onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
+                break;
+            case "FLOOR3_UP":
+                // from 1 to 3
+                if (onFloor1){
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR3");
+                    System.out.println("!!! OUTPUT: MOVE_UP_FAST");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR3");
+                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                }
+                break;
+            case "FLOOR2_UP":
+                // from 1 to 2    or 2 to 3
+                if (onFloor1){
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR2");
+                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR3");
+                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+
+                }
+                break;
+            case "FLOOR1_DOWN":
+                // from 2 to 1
+                if (onFloor2){
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("INPUT: CAR_FLOOR1");
+                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {  //?or 3 to 1?-not yet
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!?! INPUT: CAR_FLOOR1");
+                    System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                    System.out.println(switchTest + " this is matched to Floor1_DOWN");
+
+                }
+                break;
+            case "FLOOR2_DOWN":
+                // from 2 to 1
+                if (onFloor2){
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR1");
+                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                    onFloor1 = false;
+                }
+                else {  //or 3 to 2
+                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                    System.out.println("!!! INPUT: CAR_FLOOR2");
+                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+
+                }
+                break;
+            case "FLOOR3_DOWN":
+                // from 3 to 1
+                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                System.out.println("!!! INPUT: CAR_FLOOR1");
+                System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
+                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                break;
+            default:
+                // code block
+        }
+
+
+
+
+
+
+
+
+    }
+
+
+    void floor1_up(String x) {
 
         //The journey begins...open the door.
         System.out.println("OUTPUT: OPEN_DOOR\n");
@@ -102,21 +206,24 @@ boolean MOVE_UP_FAST = true;
         System.out.println("CLOSE_DOOR\n");
 
 
-
     }
 
 
-
     //Elevator Car Buttons
-    void car_floor1() {
+    static void car_floor1(String line) {
 
-        if (CAR_FLOOR3) {
-            System.out.println("INPUT: CAR_FLOOR3");
-            System.out.println("OUTPUT: MOVE_UP_FAST");
+        if (line.equals("CAR_FLOOR3")) {
+            if (onFloor1){
+                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+                System.out.println("!!! INPUT: CAR_FLOOR3");
+                System.out.println("!!! OUTPUT: MOVE_UP_FAST");
+                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+                onFloor1 = false;
+            }
         }
-        if (CAR_FLOOR2) {
-            System.out.println("INPUT: CAR_FLOOR2");
-            System.out.println("OUTPUT: MOVE_UP_SLOW");
+        if (line == "INPUT: CAR_FLOOR2") {
+            System.out.println("??INPUT: CAR_FLOOR2");
+            System.out.println("??OUTPUT: MOVE_UP_SLOW");
         }
 
         //output CLOSE_DOOR
@@ -176,24 +283,16 @@ boolean MOVE_UP_FAST = true;
     }
 
 
-
-
-
-
-
-
-
-
     public static void main(String[] args) {
 
-        String outputCommands[] = {"INPUT: CAR_FLOOR2", "OUTPUT: MOVE_DOWN_SLOW","OUTPUT: CLOSE_DOOR\n" };
+        String outputCommands[] = {"INPUT: CAR_FLOOR2", "OUTPUT: MOVE_DOWN_SLOW", "OUTPUT: CLOSE_DOOR\n"};
 
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("Output.txt"))) {
             writer.write("Testing testing test...\n");
             writer.write("Testing testing too...\n");
 
-            for (String item: outputCommands){
+            for (String item : outputCommands) {
 
                 writer.write("\n" + item);
 
@@ -201,19 +300,23 @@ boolean MOVE_UP_FAST = true;
 
             writer.close();
 
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader("InputSample01.txt"))) {
 
             String line;
-            while((line=reader.readLine()) != null) {
-                System.out.println(line);
+            while ((line = reader.readLine()) != null) {
+                //inCar(line);
+                inHallway(line);
+                //car_floor1(line);
+
+                //System.out.println(line);
             }
             reader.close();
 
-        }catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
