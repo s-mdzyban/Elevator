@@ -1,0 +1,6 @@
+Testing testing test...
+Testing testing too...
+
+INPUT: CAR_FLOOR2
+OUTPUT: MOVE_DOWN_SLOW
+OUTPUT: CLOSE_DOOR
