@@ -20,332 +20,529 @@ public class Main {
 
     */
 //STATES//
-    static boolean onFloor1 = true;   //no idea how to use this one without breaking the rules.
-    static boolean onFloor2 = false;
-    boolean motion = false;
-    boolean activeRequest = false;
-    boolean doorOpen = false;
 
-    boolean CAR_FLOOR1 = false;
-    boolean CAR_FLOOR2 = false;
-    boolean CAR_FLOOR3 = false;
 
-    boolean MOVE_DOWN_FAST = true;
-    boolean MOVE_UP_FAST = true;
+    enum Status {
+        AT_FLOOR1,
+        AT_FLOOR2,
+        AT_FLOOR3,
+        FLOOR1_UP,
+        FLOOR2_UP,
+        FLOOR3_UP,
+        SENSOR_1_2,
+        SENSOR_2_3,
+        MOVE_UP_FAST,
+        MOVE_UP_SLOW,
+        MOVE_DOWN_FAST,
+        MOVE_DOWN_SLOW
+    }
 
-    //Hallway Call Buttons
-    static void inHallway(String lineRead){
 
-        String switchTest = lineRead;
+    static Status currentStatus = Status.AT_FLOOR1;
 
-        switch(switchTest) {
-            case "FLOOR1_UP":
-                // going to floor 2
-                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                System.out.println("!!! INPUT: CAR_FLOOR2");
-                System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
-                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                onFloor1 = false;
-                onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
+/////////////////////////////////////////////////////
+//////////AT FLOOR STATUS FUNCTIONS//////////////////
+/////////////////////////////////////////////////////
+
+
+    static void AT_FLOOR1() {
+        switch(currentStatus) {
+            case Status.MOVE_DOWN_SLOW:
+                // Arrive at 1 - FROM 2 or 3-Post Sensor
+                currentStatus = Status.AT_FLOOR1;
+                System.out.println("OUTPUT: STOP\n");
+                System.out.println("OUTPUT: OPEN_DOOR\n");
                 break;
-            case "FLOOR3_UP":
-                // from 1 to 3
-                if (onFloor1){
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR3");
-                    System.out.println("!!! OUTPUT: MOVE_UP_FAST");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR3");
-                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                }
+            case Status.MOVE_DOWN_FAST:
+                // Arrive at 1
+                currentStatus = Status.AT_FLOOR1;
+                System.out.println("OUTPUT: STOP?\n");
+                System.out.println("OUTPUT: OPEN_DOOR?\n");
                 break;
-            case "FLOOR2_UP":
-                // from 1 to 2    or 2 to 3
-                if (onFloor1){
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR2");
-                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR3");
-                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+        }
 
-                }
+    }
+
+
+
+
+    static void AT_FLOOR2() {
+        switch(currentStatus) {
+            case Status.MOVE_DOWN_SLOW:
+                // Arrive at 2 - FROM 3
+                currentStatus = Status.AT_FLOOR2;
+                System.out.println("OUTPUT: STOP\n");
+                System.out.println("OUTPUT: OPEN_DOOR\n");
                 break;
-            case "FLOOR1_DOWN":
-                // from 2 to 1
-                if (onFloor2){
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("INPUT: CAR_FLOOR1");
-                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {  //?or 3 to 1?-not yet
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!?! INPUT: CAR_FLOOR1");
-                    System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                    System.out.println(switchTest + " this is matched to Floor1_DOWN");
-
-                }
+            case Status.MOVE_UP_SLOW:
+                // Arrive at 2 - FROM 1
+                currentStatus = Status.AT_FLOOR2;
+                System.out.println("OUTPUT: STOP\n");
+                System.out.println("OUTPUT: OPEN_DOOR\n");
                 break;
-            case "FLOOR2_DOWN":
-                // from 2 to 1
-                if (onFloor2){
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR1");
-                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {  //or 3 to 2
-                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                    System.out.println("!!! INPUT: CAR_FLOOR2");
-                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
-                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-
-                }
-                break;
-            case "FLOOR3_DOWN":
-                // from 3 to 1
-                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                System.out.println("!!! INPUT: CAR_FLOOR1");
-                System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
-                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                break;
-            default:
-                // Nothing to see here...
         }
 
     }
 
 
 
-
-    //Elevator Car Buttons  (INSIDE)
-    static void inCar(String lineRead){
-
-        String switchTest = lineRead;
-
-        switch(switchTest) {
-            case "CAR_FLOOR1":
-                // from 2 to 1    or 3 to 1
-                if (onFloor2){
-                    System.out.println("&&& INPUT: CAR_FLOOR1");
-                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-                    onFloor2 = false;   //temp - put on sensor
-                }
-                else {
-                    System.out.println("&&& INPUT: CAR_FLOOR1");
-                    System.out.println("&&& OUTPUT: MOVE_DOWN_FAST");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-
-                }
-                break;
-            case "CAR_FLOOR2":
-                // from 1 to 2
-                if (onFloor1){
-                    System.out.println("&&& INPUT: CAR_FLOOR2");
-                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {  //3 to 2
-                    System.out.println("&&& INPUT: CAR_FLOOR2");
-                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-                    onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
-                }
-                break;
-            case "CAR_FLOOR3":
-                // from 1 to 3    or 2 to 3
-                if (onFloor1){
-                    System.out.println("&&& INPUT: CAR_FLOOR3");
-                    System.out.println("&&& OUTPUT: MOVE_UP_FAST");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-                    onFloor1 = false;
-                }
-                else {  // 2 to 3
-                    System.out.println("&&& INPUT: CAR_FLOOR3");
-                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
-                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
-                    onFloor2 = false;  //Correct - but should be at floor sensor (temporary)
-                }
-                break;
-            default:
-                // Nothing to see here...
-        }
-
+static void AT_FLOOR3() {
+    switch(currentStatus) {
+        case Status.MOVE_UP_SLOW:
+            // Arrive at 3
+            currentStatus = Status.AT_FLOOR3;
+            System.out.println("OUTPUT: STOP\n");
+            System.out.println("OUTPUT: OPEN_DOOR\n");
+            break;
+        case Status.MOVE_DOWN_FAST:
+            // Go to 1
+            //currentStatus = Status.AT_FLOOR3;
+            System.out.println("OUTPUT: MOVE_DOWN_FAST???\n");
+            System.out.println("OUTPUT: CLOSE_DOOR???\n");
+            break;
     }
 
+}
+
+
+////////////////////////////////////////////////END//
+//////////END AT FLOOR STATUS FUNCTIONS//////////////
+//END////////////////////////////////////////////////
 
 
 
 
 
+///////////Midpoint Sensors///////////
 
+    static void BETWEEN_1_2() {
 
-
-    void floor1_up(String x) {
-
-        //The journey begins...open the door.
-        System.out.println("OUTPUT: OPEN_DOOR\n");
-
-        if (CAR_FLOOR3) {
-            System.out.println("INPUT: CAR_FLOOR3");
-            System.out.println("OUTPUT: MOVE_UP_FAST");
+        if (currentStatus == Status.MOVE_DOWN_FAST) {
+                currentStatus = Status.MOVE_DOWN_SLOW;
+                System.out.println("INPUT: BETWEEN_1_2");
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+                System.out.println("OUTPUT: CAR_FLOOR1");
         }
-        if (CAR_FLOOR2) {
-            System.out.println("INPUT: CAR_FLOOR2");
-            System.out.println("OUTPUT: MOVE_UP_SLOW");
-        }
-
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-
     }
 
-    //Floor Sensors
-    void floor2_up() {
+    static void BETWEEN_2_3() {
 
-        //The journey begins...open the door.
-        System.out.println("OUTPUT: OPEN_DOOR\n");
-
-        if (CAR_FLOOR3) {
-            System.out.println("INPUT: CAR_FLOOR3");
-            System.out.println("OUTPUT: MOVE_UP_SLOW");
-        }
-
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-
-
-    }
-
-    void floor2_down() {
-
-        //The journey begins...open the door.
-        System.out.println("OUTPUT: OPEN_DOOR\n");
-
-        if (CAR_FLOOR1) {
-            System.out.println("INPUT: CAR_FLOOR1");
-            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
-        }
-
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-
-    }
-
-    void floor3_down() {
-
-        //The journey begins...open the door.
-        System.out.println("OUTPUT: OPEN_DOOR\n");
-
-        if (CAR_FLOOR1) {
-            System.out.println("INPUT: CAR_FLOOR1");
-            System.out.println("OUTPUT: MOVE_DOWN_FAST");
-        }
-        if (CAR_FLOOR2) {
-            System.out.println("INPUT: CAR_FLOOR2");
-            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
-        }
-
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-
-
-    }
-
-
-    ////CAR_FLOOR1
-     //       CAR_FLOOR2
-   // CAR_FLOOR3
-
-    //Elevator Car Buttons
-    static void car_floor1(String line) {
-
-        if (line.equals("CAR_FLOOR3")) {
-            if (onFloor1){
-                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
-                System.out.println("!!! INPUT: CAR_FLOOR3");
-                System.out.println("!!! OUTPUT: MOVE_UP_FAST");
-                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
-                onFloor1 = false;
-            }
-        }
-        if (line == "INPUT: CAR_FLOOR2") {
-            System.out.println("??INPUT: CAR_FLOOR2");
-            System.out.println("??OUTPUT: MOVE_UP_SLOW");
-        }
-
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-    }
-
-    void car_floor2() {
-
-        if (CAR_FLOOR3) {
-            System.out.println("INPUT: CAR_FLOOR3");
-            System.out.println("OUTPUT: MOVE_UP_SLOW");
-        }
-        if (CAR_FLOOR1) {
-            System.out.println("INPUT: CAR_FLOOR1");
-            System.out.println("OUTPUT: MOVE_UP_SLOW");
-        }
-        //output CLOSE_DOOR
-        System.out.println("CLOSE_DOOR\n");
-    }
-
-    void car_floor3() {
-
-        if (CAR_FLOOR2) {
-            System.out.println("INPUT: CAR_FLOOR2");
-            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
-        }
-        if (CAR_FLOOR1) {
-            System.out.println("INPUT: CAR_FLOOR1");
-            System.out.println("OUTPUT: MOVE_DOWN_FAST");
-        }
-        //output CLOSE_DOOR
-        System.out.println("OUTPUT: CLOSE_DOOR\n");
-
-    }
-
-
-    //Midpoint Sensors
-
-    void BETWEEN_1_2() {
-
-        if (MOVE_DOWN_FAST) {
-            System.out.println("INPUT: BETWEEN_1_2");
-            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
-            MOVE_DOWN_FAST = false;
-        }
-
-    }
-
-    void BETWEEN_2_3() {
-
-        if (MOVE_UP_FAST) {
+        if (currentStatus == Status.MOVE_UP_FAST) {
+            currentStatus = Status.MOVE_UP_SLOW;
             System.out.println("INPUT: BETWEEN_2_3");
             System.out.println("OUTPUT: MOVE_UP_SLOW");
-            MOVE_UP_FAST = false;
-        }
+            System.out.println("OUTPUT: CAR_FLOOR3");
 
+        }
     }
 
+
+///////////END Midpoint Sensors///////////
+
+
+
+
+
+/////////////////////////////////////////////////////
+/////////////INSIDE ELEVATOR CAR/////////////////////
+/////////////////////////////////////////////////////
+
+    static void CAR_FLOOR1(){
+        switch(currentStatus) {
+            case Status.AT_FLOOR1:
+                // In car at 1 -> pressed 1
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+            case Status.AT_FLOOR2:
+                // In car at 2 -> pressed 1
+                currentStatus = Status.MOVE_DOWN_SLOW;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+                break;
+            case Status.AT_FLOOR3:
+                // In car at 3 -> pressed 1
+                currentStatus = Status.MOVE_DOWN_FAST;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_DOWN_FAST\n");
+                break;
+        }
+    }
+
+    static void CAR_FLOOR2() {
+        switch (currentStatus) {
+            case Status.AT_FLOOR1:
+                // In car at 1 -> pressed 2
+                currentStatus = Status.MOVE_UP_SLOW;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+                break;
+            case Status.AT_FLOOR2:
+                // In car at 2 -> pressed 2
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+            case Status.AT_FLOOR3:
+                // In car at 3 -> pressed 2
+                currentStatus = Status.MOVE_DOWN_SLOW;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+                break;
+        }
+    }
+
+
+    static void CAR_FLOOR3() {
+        switch (currentStatus) {
+            case Status.AT_FLOOR1:
+                // In car at 1 -> pressed 3
+                currentStatus = Status.MOVE_UP_FAST;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_UP_FAST\n");
+                break;
+            case Status.AT_FLOOR2:
+                currentStatus = Status.MOVE_UP_SLOW;
+                System.out.println("OUTPUT: CLOSE_DOOR\n");
+                System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+                break;
+            case Status.AT_FLOOR3:
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+        }
+    }
+
+
+///END///////////////////////////////////////////////
+//////////////END INSIDE ELEVATOR CAR////////////////
+///////////////////////////////////////////////END///
+
+
+
+/////////////////////////////////////////////////////
+/////////////HALLWAY CALL BUTTONS////////////////////
+/////////////////////////////////////////////////////
+
+
+
+    ////////UP BUTTONS////////
+
+    static void FLOOR1_UP(){
+        switch(currentStatus) {
+            case Status.AT_FLOOR1:
+                // @ Hall at 1 -> pressed UP - CAR @ 1
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+            case Status.AT_FLOOR2:
+                // @ Hall at 1 -> pressed UP - CAR @ 2
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");   //change status?
+                break;
+            case Status.AT_FLOOR3:
+                // @ Hall at 1  -> pressed UP - CAR @ 3
+                System.out.println("OUTPUT: MOVE_UP_FAST\n");
+                break;
+        }
+    }
+
+
+    static void FLOOR2_UP(){
+        switch(currentStatus) {
+            case Status.AT_FLOOR1:
+                // @ Hall at 2 -> pressed UP - CAR @ 1
+                System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+                break;
+            case Status.AT_FLOOR2:
+                // @ Hall at 2 -> pressed UP - CAR @ 2
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+            case Status.AT_FLOOR3:
+                // @ Hall at 2  -> pressed UP - CAR @ 3
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+                break;
+        }
+    }
+
+
+    //NOTE: Can't go UP from FLOOR3
+
+
+    ////////DOWN BUTTONS////////
+
+
+    //NOTE: Can't go down from FLOOR1
+
+    static void FLOOR2_DOWN(){
+        switch(currentStatus) {
+            case Status.AT_FLOOR1:
+                // @ Hall at 2 -> pressed DOWN - CAR @ 1
+                System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+                break;
+            case Status.AT_FLOOR2:
+                // @ Hall at 2 -> pressed DOWN - CAR @ 2
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+            case Status.AT_FLOOR3:
+                // @ Hall at 2  -> pressed DOWN - CAR @ 3
+                System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+                break;
+        }
+    }
+
+
+    static void FLOOR3_DOWN(){
+        switch(currentStatus) {
+            case Status.AT_FLOOR1:
+                // @ Hall at 3 -> pressed DOWN - CAR @ 1
+                System.out.println("OUTPUT: MOVE_UP_FAST\n");
+                break;
+            case Status.AT_FLOOR2:
+                // @ Hall at 3 -> pressed DOWN - CAR @ 2
+                System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+                break;
+            case Status.AT_FLOOR3:
+                // @ Hall at 3  -> pressed DOWN - CAR @ 3
+                System.out.println("OUTPUT: OPEN_DOOR\n");
+                break;
+        }
+    }
+
+
+
+//END////////////////////////////////////////////////
+///////////END HALLWAY CALL BUTTONS//////////////////
+////////////////////////////////////////////////END//
+
+
+
+//    static boolean onFloor1 = true;   //no idea how to use this one without breaking the rules.
+//    static boolean onFloor2 = false;
+//    boolean motion = false;
+//    boolean activeRequest = false;
+//    boolean doorOpen = false;
+//
+//    boolean CAR_FLOOR1 = false;
+//    boolean CAR_FLOOR2 = false;
+//    boolean CAR_FLOOR3 = false;
+//
+//    static boolean MOVE_DOWN_FAST = true;
+//    static boolean MOVE_UP_FAST = true;
+
+    //Hallway Call Buttons
+//    static void inHallway(String lineRead){
+//
+//        String switchTest = lineRead;
+//
+//        switch(switchTest) {
+//            case "FLOOR1_UP":
+//                // going to floor 2
+//                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                System.out.println("!!! INPUT: CAR_FLOOR2");
+//                System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+//                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                onFloor1 = false;
+//                onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
+//                MOVE_UP_FAST = false;
+//                break;
+//            case "FLOOR3_UP":
+//                // from 1 to 3
+//                if (onFloor1){
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR3");
+//                    System.out.println("!!! OUTPUT: MOVE_UP_FAST");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_UP_FAST = true;
+//                    onFloor1 = false;
+//                }
+//                else {
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR3");
+//                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_UP_FAST = false;
+//                }
+//                break;
+//            case "FLOOR2_UP":
+//                // from 1 to 2    or 2 to 3
+//                if (onFloor1){
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR2");
+//                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_UP_FAST = false;
+//                    onFloor1 = false;
+//                }
+//                else {
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR3");
+//                    System.out.println("!!! OUTPUT: MOVE_UP_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_UP_FAST = false;
+//
+//                }
+//                break;
+//            case "FLOOR1_DOWN":
+//                // from 2 to 1
+//                if (onFloor2){
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("INPUT: CAR_FLOOR1");
+//                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_DOWN_FAST = false;
+//                    onFloor1 = false;
+//                }
+//                else {  //?or 3 to 1?-not yet
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!?! INPUT: CAR_FLOOR1");
+//                    System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    System.out.println(switchTest + " this is matched to Floor1_DOWN");
+//                    MOVE_DOWN_FAST = true;
+//
+//                }
+//                break;
+//            case "FLOOR2_DOWN":
+//                // from 2 to 1
+//                if (onFloor2){
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR1");
+//                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    onFloor1 = false;
+//                }
+//                else {  //or 3 to 2
+//                    System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                    System.out.println("!!! INPUT: CAR_FLOOR2");
+//                    System.out.println("!!! OUTPUT: MOVE_DOWN_SLOW");
+//                    System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_DOWN_FAST = false;
+//
+//                }
+//                break;
+//            case "FLOOR3_DOWN":
+//                // from 3 to 1
+//                System.out.println("!!! OUTPUT: OPEN_DOOR\n");
+//                System.out.println("!!! INPUT: CAR_FLOOR1");
+//                System.out.println("!!! OUTPUT: MOVE_DOWN_FAST");
+//                System.out.println("!!! OUTPUT: CLOSE_DOOR\n");
+//                MOVE_DOWN_FAST = true;
+//                break;
+//            default:
+//                // Nothing to see here...
+//        }
+//
+//    }
+
+
+
+
+//    //Elevator Car Buttons  (INSIDE)
+//    static void inCar(String lineRead){
+//
+//        String switchTest = lineRead;
+//
+//        switch(switchTest) {
+//            case "CAR_FLOOR1":
+//                // from 2 to 1    or 3 to 1
+//                if (onFloor2){
+//                    System.out.println("&&& INPUT: CAR_FLOOR1");
+//                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    onFloor2 = false;   //temp - put on sensor
+//                }
+//                else {
+//                    System.out.println("&&& INPUT: CAR_FLOOR1");
+//                    System.out.println("&&& OUTPUT: MOVE_DOWN_FAST");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_DOWN_FAST = true;
+//                }
+//                break;
+//            case "CAR_FLOOR2":
+//                // from 1 to 2
+//                if (onFloor1){
+//                    System.out.println("&&& INPUT: CAR_FLOOR2");
+//                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    onFloor1 = false;
+//                }
+//                else {  //3 to 2
+//                    System.out.println("&&& INPUT: CAR_FLOOR2");
+//                    System.out.println("&&& OUTPUT: MOVE_DOWN_SLOW");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    onFloor2 = true;  //Correct - but should be at floor sensor (temporary)
+//                }
+//                break;
+//            case "CAR_FLOOR3":
+//                // from 1 to 3    or 2 to 3
+//                if (onFloor1){
+//                    System.out.println("&&& INPUT: CAR_FLOOR3");
+//                    System.out.println("&&& OUTPUT: MOVE_UP_FAST");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    MOVE_UP_FAST = true;
+//                    onFloor1 = false;
+//                }
+//                else {  // 2 to 3
+//                    System.out.println("&&& INPUT: CAR_FLOOR3");
+//                    System.out.println("&&& OUTPUT: MOVE_UP_SLOW");
+//                    System.out.println("&&& OUTPUT: CLOSE_DOOR\n");
+//                    onFloor2 = false;  //Correct - but should be at floor sensor (temporary)
+//                }
+//                break;
+//            default:
+//                // Nothing to see here...
+//        }
+//
+//    }
+
+
+
+
+
+
+
+//    //Floor Sensors
+//    void floorSensor() {
+//
+//        //The journey begins...open the door.
+//        System.out.println("OUTPUT: OPEN_DOOR\n");
+//
+//        if (CAR_FLOOR3) {
+//            System.out.println("INPUT: CAR_FLOOR3");
+//            System.out.println("OUTPUT: MOVE_UP_SLOW");
+//        }
+//
+//        //output CLOSE_DOOR
+//        System.out.println("CLOSE_DOOR\n");
+//
+//
+//    }
+
+
+
+
+
+//    //Midpoint Sensors
+//
+//    static void BETWEEN_1_2(String line ,boolean moveUpFast) {
+//
+//        if (line.equals("BETWEEN_1_2")) {
+//            if (MOVE_DOWN_FAST){
+//            System.out.println("INPUT: BETWEEN_1_2");
+//            System.out.println("OUTPUT: CAR_FLOOR1");
+//            System.out.println("OUTPUT: MOVE_DOWN_SLOW");
+//            MOVE_DOWN_FAST = false;
+//        }
+//       }
+//    }
+//
+//    void BETWEEN_2_3(String line ,boolean moveUpFast) {
+//
+//        if (line.equals("BETWEEN_2_3")) {
+//            if (MOVE_DOWN_FAST) {
+//                System.out.println("INPUT: BETWEEN_2_3");
+//                System.out.println("OUTPUT: CAR_FLOOR3");
+//                System.out.println("OUTPUT: MOVE_UP_SLOW");
+//                MOVE_UP_FAST = false;
+//            }
+//
+//        }
+//    }
 
     public static void main(String[] args) {
 
@@ -371,15 +568,66 @@ public class Main {
         try (BufferedReader reader = new BufferedReader(new FileReader("InputSample01.txt"))) {
 
             String line;
+
             while ((line = reader.readLine()) != null) {
-                inCar(line);
-                inHallway(line);
-                //car_floor1(line);
-
+                //inCar(line);
+                //inHallway(line);
+                //BETWEEN_1_2(line, MOVE_UP_FAST);
+                //car_floor1(line)
                 //System.out.println(line);
-            }
-            reader.close();
 
+                switch (line) {
+                    case "AT_FLOOR1":
+                        // Arriving at 1 - Calling floor 1 function
+                        AT_FLOOR1();
+                        break;
+                    case "AT_FLOOR2":
+                        // Arriving at 2 - Calling floor 2 function
+                        AT_FLOOR2();
+                        break;
+                    case "AT_FLOOR3":
+                        // Arriving at 3 - Calling floor 3 function
+                        AT_FLOOR3();
+                        break;
+                    case "BETWEEN_1_2":
+                        // Mid-Floor SENSOR - 1-to-2
+                        BETWEEN_1_2();
+                        break;
+                    case "BETWEEN_2_3":
+                        // Mid-Floor SENSOR - 2-to-3
+                        BETWEEN_2_3();
+                        break;
+                    case "CAR_FlOOR1":
+                        // Button 1 Pressed - INSIDE CAR
+                        CAR_FLOOR1();
+                        break;
+                    case "CAR_FLOOR2":
+                        // Button 2 Pressed - INSIDE CAR
+                        CAR_FLOOR2();
+                        break;
+                    case "CAR_FLOOR3":
+                        // Button 3 Pressed - INSIDE CAR
+                        CAR_FLOOR3();
+                        break;
+                    case "FlOOR1_UP":
+                        // Hall UP Button Pressed - @ 1
+                        FLOOR1_UP();
+                        break;
+                    case "FlOOR2_UP":
+                        // Hall UP Button Pressed - @ 2
+                        FLOOR2_UP();
+                        break;
+                    case "FlOOR2_DOWN":
+                        // Hall DOWN Button Pressed - @ 2
+                        FLOOR2_DOWN();
+                    case "FlOOR3_DOWN":
+                        // Hall DOWN Button Pressed - @ 3
+                        FLOOR3_DOWN();
+                        break;
+                }
+
+            reader.close();
+          }
         } catch (IOException e) {
             e.printStackTrace();
         }
