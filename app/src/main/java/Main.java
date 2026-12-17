@@ -3,6 +3,8 @@ import java.io.*;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+    public Main() throws IOException {
+    }
 
 
     /*
@@ -35,6 +37,19 @@ public class Main {
 
     static Status currentStatus = Status.AT_FLOOR1;
 
+    static BufferedWriter writer;
+
+    static {
+        try {
+            writer = new BufferedWriter(new FileWriter("Output.txt"));
+            writer.write("ztest\n");
+
+            writer.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 /////////////////////////////////////////////////////
 //////////AT FLOOR STATUS FUNCTIONS//////////////////
 /////////////////////////////////////////////////////
@@ -47,12 +62,34 @@ public class Main {
                 currentStatus = Status.AT_FLOOR1;
                 System.out.println("OUTPUT: STOP\n");
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: STOP\n");
+                    writer.write("zOUTPUT: OPEN_DOOR\n");
+                  //  writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.MOVE_DOWN_FAST:
                 // Arrive at 1
                 currentStatus = Status.AT_FLOOR1;
                 System.out.println("OUTPUT: STOP?\n");
                 System.out.println("OUTPUT: OPEN_DOOR?\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: STOP?\n");
+                    writer.write("zOUTPUT: OPEN_DOOR?\n");
+                  //  writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
 
@@ -68,12 +105,33 @@ public class Main {
                 currentStatus = Status.AT_FLOOR2;
                 System.out.println("OUTPUT: STOP\n");
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: STOP\n");
+                    writer.write("zOUTPUT: OPEN_DOOR\n");
+              //      writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.MOVE_UP_SLOW:
                 // Arrive at 2 - FROM 1
                 currentStatus = Status.AT_FLOOR2;
                 System.out.println("OUTPUT: STOP\n");
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: STOP\n");
+                    writer.write("zOUTPUT: OPEN_DOOR\n");
+                  //  writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 break;
         }
 
@@ -88,12 +146,33 @@ static void AT_FLOOR3() {
             currentStatus = Status.AT_FLOOR3;
             System.out.println("OUTPUT: STOP\n");
             System.out.println("OUTPUT: OPEN_DOOR\n");
+
+            //Writing to File
+            try {
+                writer = new BufferedWriter(new FileWriter("Output.txt", true));
+                writer.write("zOUTPUT: STOP\n");
+                writer.write("zOUTPUT: OPEN_DOOR\n");
+                writer.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
             break;
         case Status.MOVE_DOWN_FAST:
             // Go to 1
             //currentStatus = Status.AT_FLOOR3;
             System.out.println("OUTPUT: MOVE_DOWN_FAST???\n");
             System.out.println("OUTPUT: CLOSE_DOOR???\n");
+
+            //Write Output to file
+            try {
+                writer = new BufferedWriter(new FileWriter("Output.txt"));
+                writer.write("zMOVE_DOWN_FAST???\n");
+                writer.write("zOUTPUT: CLOSE_DOOR???\n");
+                //writer.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
             break;
     }
 
@@ -116,20 +195,43 @@ static void AT_FLOOR3() {
                 currentStatus = Status.MOVE_DOWN_SLOW;
                 System.out.println("INPUT: BETWEEN_1_2");
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW");
-                System.out.println("OUTPUT: CAR_FLOOR1");
+                System.out.println("OUTPUT: TO_FLOOR1");
+
+            //Write Output to file
+            try {
+                writer = new BufferedWriter(new FileWriter("Output.txt"));
+                writer.write("zINPUT: BETWEEN_1_2");
+                writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                writer.write("zOUTPUT: TO_FLOOR1");
+                //writer.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
         }
     }
 
     static void BETWEEN_2_3() {
 
+        //writing to screen
         if (currentStatus == Status.MOVE_UP_FAST) {
             currentStatus = Status.MOVE_UP_SLOW;
             System.out.println("INPUT: BETWEEN_2_3");
             System.out.println("OUTPUT: MOVE_UP_SLOW");
-            System.out.println("OUTPUT: CAR_FLOOR3");
 
+            //Writing to File
+            try {
+                writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zINPUT: BETWEEN_2_3\n");
+                    writer.write("zOUTPUT: MOVE_UP_SLOW\n");
+                    writer.write("zOUTPUT: TO_FLOOR3\n");
+                    writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+            }
         }
-    }
 
 
 ///////////END Midpoint Sensors///////////
@@ -147,18 +249,49 @@ static void AT_FLOOR3() {
             case Status.AT_FLOOR1:
                 // In car at 1 -> pressed 1
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                 //   writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // In car at 2 -> pressed 1
                 currentStatus = Status.MOVE_DOWN_SLOW;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 break;
             case Status.AT_FLOOR3:
                 // In car at 3 -> pressed 1
                 currentStatus = Status.MOVE_DOWN_FAST;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_DOWN_FAST\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_DOWN_FAST");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -170,16 +303,49 @@ static void AT_FLOOR3() {
                 currentStatus = Status.MOVE_UP_SLOW;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_UP_SLOW");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // In car at 2 -> pressed 2
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+
                 break;
             case Status.AT_FLOOR3:
                 // In car at 3 -> pressed 2
                 currentStatus = Status.MOVE_DOWN_SLOW;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -192,14 +358,48 @@ static void AT_FLOOR3() {
                 currentStatus = Status.MOVE_UP_FAST;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_UP_FAST\n");
+                //System.out.println(currentStatus);  //testing change of move speed
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_UP_FAST");
+                    writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 currentStatus = Status.MOVE_UP_SLOW;
                 System.out.println("OUTPUT: CLOSE_DOOR\n");
                 System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: CLOSE_DOOR");
+                    writer.write("zOUTPUT: MOVE_UP_SLOW");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR3:
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+
+
                 break;
         }
     }
@@ -224,14 +424,44 @@ static void AT_FLOOR3() {
             case Status.AT_FLOOR1:
                 // @ Hall at 1 -> pressed UP - CAR @ 1
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // @ Hall at 1 -> pressed UP - CAR @ 2
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");   //change status?
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                  //  writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR3:
                 // @ Hall at 1  -> pressed UP - CAR @ 3
                 System.out.println("OUTPUT: MOVE_UP_FAST\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_UP_FAST");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -242,14 +472,44 @@ static void AT_FLOOR3() {
             case Status.AT_FLOOR1:
                 // @ Hall at 2 -> pressed UP - CAR @ 1
                 System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_UP_SLOW");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // @ Hall at 2 -> pressed UP - CAR @ 2
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR3:
                 // @ Hall at 2  -> pressed UP - CAR @ 3
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -268,14 +528,44 @@ static void AT_FLOOR3() {
             case Status.AT_FLOOR1:
                 // @ Hall at 2 -> pressed DOWN - CAR @ 1
                 System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_UP_SLOW");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // @ Hall at 2 -> pressed DOWN - CAR @ 2
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR3:
                 // @ Hall at 2  -> pressed DOWN - CAR @ 3
                 System.out.println("OUTPUT: MOVE_DOWN_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_DOWN_SLOW");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -286,14 +576,44 @@ static void AT_FLOOR3() {
             case Status.AT_FLOOR1:
                 // @ Hall at 3 -> pressed DOWN - CAR @ 1
                 System.out.println("OUTPUT: MOVE_UP_FAST\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_UP_FAST");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR2:
                 // @ Hall at 3 -> pressed DOWN - CAR @ 2
                 System.out.println("OUTPUT: MOVE_UP_SLOW\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: MOVE_UP_SLOW");
+                   // writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
             case Status.AT_FLOOR3:
                 // @ Hall at 3  -> pressed DOWN - CAR @ 3
                 System.out.println("OUTPUT: OPEN_DOOR\n");
+
+                //Write Output to file
+                try {
+                    writer = new BufferedWriter(new FileWriter("Output.txt"));
+                    writer.write("zOUTPUT: OPEN_DOOR");
+                    //writer.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
                 break;
         }
     }
@@ -541,35 +861,31 @@ static void AT_FLOOR3() {
 
     public static void main(String[] args) {
 
-        String outputCommands[] = {"INPUT: CAR_FLOOR2", "OUTPUT: MOVE_DOWN_SLOW", "OUTPUT: CLOSE_DOOR\n"};
+//        String outputCommands[] = {"INPUT: CAR_FLOOR2", "OUTPUT: MOVE_DOWN_SLOW", "OUTPUT: CLOSE_DOOR\n"};
+//
+//
+//        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Output.txt"))) {
+//            writer.write("Testing testing test...\n");
+//            writer.write("Testing testing too...\n");
+//
+//            for (String item : outputCommands) {
+//
+//                writer.write("\n" + item);
+//
+//            }
+//
+//            writer.close();
+//
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
 
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Output.txt"))) {
-            writer.write("Testing testing test...\n");
-            writer.write("Testing testing too...\n");
-
-            for (String item : outputCommands) {
-
-                writer.write("\n" + item);
-
-            }
-
-            writer.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try (BufferedReader reader = new BufferedReader(new FileReader("InputSample01.txt"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("InputSample04.txt"))) {
 
             String line;
 
             while ((line = reader.readLine()) != null) {
-                //inCar(line);
-                //inHallway(line);
-                //BETWEEN_1_2(line, MOVE_UP_FAST);
-                //car_floor1(line)
-                //System.out.println(line);
+                //inCar(line);  //inHallway(line);  //BETWEEN_1_2(line, MOVE_UP_FAST); //car_floor1(line) //System.out.println(line);
 
                 switch (line) {
                     case "AT_FLOOR1":
@@ -620,13 +936,13 @@ static void AT_FLOOR3() {
                         FLOOR3_DOWN();
                         break;
                 }
+            }
+           // reader.close();    //apparently this is no longer needed with a try block.
 
-            reader.close();
-          }
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-
     }
+
 }
